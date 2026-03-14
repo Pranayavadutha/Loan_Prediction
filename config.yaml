@@ -1,0 +1,57 @@
+# Configuration file for Loan Risk Prediction System
+
+# Data paths
+data:
+  raw_data: "data/raw/loan_dataset.csv"
+  processed_data: "data/processed/cleaned_data.csv"
+
+# Model parameters
+model:
+  name: "RandomForestClassifier"
+  n_estimators: 200
+  max_depth: 10
+  min_samples_split: 5
+  min_samples_leaf: 2
+  random_state: 42
+  n_jobs: -1
+
+# Training parameters
+training:
+  test_size: 0.2
+  random_state: 42
+  cv_folds: 5
+
+# Features
+features:
+  categorical:
+    - Gender
+    - EmploymentType
+  numeric:
+    - Income
+    - LoanAmount
+    - CreditScore
+    - DaysPastDue
+    - LoanDuration
+    - LatePaymentPercentage
+  target: "Default"
+
+# Model output
+output:
+  model_path: "models/random_forest_model.pkl"
+  predictions_path: "outputs/predictions.csv"
+  feature_importance_path: "outputs/feature_importance.png"
+  shap_summary_path: "outputs/shap_summary.png"
+  shap_force_path: "outputs/shap_force_plot.html"
+  roc_curve_path: "outputs/roc_curve.png"
+  confusion_matrix_path: "outputs/confusion_matrix.png"
+
+# Visualization
+visualization:
+  figure_size: [10, 6]
+  dpi: 300
+  style: "whitegrid"
+
+# SHAP parameters
+shap:
+  max_display: 10
+  plot_size: [12, 8]
